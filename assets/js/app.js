@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  // JS is alive: slide layering styles are scoped under .js so without JS the first slide stays visible
+  document.documentElement.classList.add('js');
+
   const root = document.documentElement.getAttribute('data-root') || './';
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
@@ -66,6 +69,7 @@
     if (!nav || !burger) return;
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     document.body.style.overflow = open && window.innerWidth <= 1060 ? 'hidden' : '';
   }
   if (burger && nav) {
@@ -75,7 +79,10 @@
       if (toggle) {
         e.preventDefault();
         const li = toggle.closest('.has-children');
-        if (li) li.classList.toggle('open');
+        if (li) {
+          const open = li.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
         return;
       }
       const link = e.target.closest('a');
@@ -92,15 +99,18 @@
     });
   }
 
-  /* ---------- Hero-слайдер ---------- */
+  /* ---------- Hero-слайдер: пауза, reduced motion, клавиатура, свайп ---------- */
   const slider = $('.hero-slider');
   if (slider) {
     const slides = $$('.hero-slide', slider);
     const dotsWrap = $('.hero-dots', slider);
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
     let timer = null;
-    let paused = false;
+    let hoverPaused = false;
+    let userPaused = !!reduceMotion;
     const dots = [];
+
     if (dotsWrap) {
       slides.forEach((s, i) => {
         const b = document.createElement('button');
@@ -113,23 +123,42 @@
     }
     function render() {
       slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-      dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      dots.forEach((d, i) => {
+        d.classList.toggle('is-active', i === idx);
+        d.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
     }
     function go(i) { idx = (i + slides.length) % slides.length; render(); }
-    function start() { stop(); if (slides.length > 1) timer = setInterval(() => { if (!paused && !document.hidden) go(idx + 1); }, 6000); }
+    function start() {
+      stop();
+      if (slides.length > 1 && !userPaused) {
+        timer = setInterval(() => { if (!hoverPaused && !document.hidden) go(idx + 1); }, 6000);
+      }
+    }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function restart() { stop(); start(); }
-    slider.addEventListener('mouseenter', () => { paused = true; });
-    slider.addEventListener('mouseleave', () => { paused = false; });
-    slider.addEventListener('focusin', () => { paused = true; });
-    slider.addEventListener('focusout', () => { paused = false; });
+    const toggle = $('.hero-toggle', slider);
+    function syncToggle() {
+      if (!toggle) return;
+      toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      toggle.setAttribute('aria-label', userPaused ? 'Запустить слайд-шоу' : 'Остановить слайд-шоу');
+    }
+    if (toggle) {
+      toggle.addEventListener('click', () => { userPaused = !userPaused; syncToggle(); restart(); });
+    }
+    syncToggle();
+
+    slider.addEventListener('mouseenter', () => { hoverPaused = true; });
+    slider.addEventListener('mouseleave', () => { hoverPaused = false; });
+    slider.addEventListener('focusin', () => { hoverPaused = true; });
+    slider.addEventListener('focusout', () => { hoverPaused = false; });
     const prev = $('.hero-arrow.prev', slider);
     const next = $('.hero-arrow.next', slider);
     if (prev) prev.addEventListener('click', () => { go(idx - 1); restart(); });
     if (next) next.addEventListener('click', () => { go(idx + 1); restart(); });
     slider.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { go(idx - 1); restart(); }
-      if (e.key === 'ArrowRight') { go(idx + 1); restart(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); restart(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); restart(); }
     });
     let startX = null;
     slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
@@ -146,15 +175,26 @@
   /* ---------- Вкладки новостей на главной ---------- */
   $$('.news-tabs').forEach(tabs => {
     const buttons = $$('.news-tab', tabs);
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab');
-        buttons.forEach(b => {
-          const on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        $$('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === 'tab-' + target));
+    function select(btn) {
+      const target = btn.getAttribute('data-tab');
+      buttons.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      $$('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === 'tab-' + target));
+    }
+    buttons.forEach((btn, i) => {
+      btn.tabIndex = btn.classList.contains('is-active') ? 0 : -1;
+      btn.addEventListener('click', () => select(btn));
+      btn.addEventListener('keydown', (e) => {
+        let j = -1;
+        if (e.key === 'ArrowRight') j = (i + 1) % buttons.length;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + buttons.length) % buttons.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = buttons.length - 1;
+        if (j >= 0) { e.preventDefault(); buttons[j].focus(); select(buttons[j]); }
       });
     });
   });
@@ -172,26 +212,29 @@
   }
 
   /* ---------- Спойлеры в материалах ---------- */
+  function toggleSpoiler(btn) {
+    const box = btn.closest('.entry_spoiler') || btn.closest('.entry') || btn.parentElement;
+    if (!box) return false;
+    const panel = box.querySelector('.spoiler-panel') || box.querySelector('.post.spoiler');
+    if (!panel) return false;
+    const willShow = panel.hasAttribute('hidden');
+    if (willShow) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+    box.querySelectorAll('.show-hide').forEach(el => { el.textContent = willShow ? 'Свернуть' : 'Раскрыть'; });
+    return true;
+  }
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('.show-hide');
     if (!btn) return;
-    const box = btn.closest('.entry_spoiler') || btn.closest('.entry') || btn.parentElement;
-    if (!box) return;
-    const panel = box.querySelector('.spoiler-panel') || box.querySelector('.post.spoiler');
-    if (!panel) return;
     e.preventDefault();
-    const willShow = panel.hasAttribute('hidden');
-    if (willShow) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
-    box.querySelectorAll('.show-hide').forEach(el => { el.textContent = willShow ? 'Свернуть' : 'Раскрыть'; });
+    toggleSpoiler(btn);
   });
-
-  // Keyboard activation for spoiler buttons
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const btn = e.target.closest && e.target.closest('.show-hide');
     if (!btn) return;
     e.preventDefault();
-    btn.click();
+    toggleSpoiler(btn);
   });
 
   /* ---------- Копировать ссылку ---------- */
@@ -217,17 +260,43 @@
     });
   });
 
-  /* ---------- Поиск по сайту ---------- */
+  /* ---------- Поиск по сайту (индекс грузится лениво, только когда нужен) ---------- */
   const searchInput = $('#site-search');
   const searchResults = $('#search-results');
   if (searchInput && searchResults) {
-    const data = Array.isArray(window.SEARCH_DATA) ? window.SEARCH_DATA : [];
     const norm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const hay = data.map(it => ({ it, t: norm(it.t), x: norm(it.x) }));
+    let hay = null;
+    let loading = false;
+    let loadError = false;
+    let pending = [];
     let active = -1;
-    let shown = [];
     let tmr = null;
+
+    function buildHay() {
+      const data = Array.isArray(window.SEARCH_DATA) ? window.SEARCH_DATA : [];
+      hay = data.map(it => ({ it, t: norm(it.t), x: norm(it.x) }));
+    }
+    function loadSearch(cb) {
+      if (hay) { if (cb) cb(); return; }
+      if (cb) pending.push(cb);
+      if (loading) return;
+      loading = true;
+      const s = document.createElement('script');
+      s.src = root + 'assets/js/search-data.js';
+      s.async = true;
+      s.onload = () => {
+        loading = false; loadError = false; buildHay();
+        const cbs = pending.splice(0);
+        cbs.forEach(fn => { try { fn && fn(); } catch (e) {} });
+      };
+      s.onerror = () => {
+        loading = false; loadError = true; pending = [];
+        searchResults.innerHTML = '<div class="sr-empty">Не удалось загрузить поиск. Проверьте соединение и обновите страницу.</div>';
+        searchResults.hidden = false;
+      };
+      document.head.appendChild(s);
+    }
 
     function mark(text, terms) {
       let out = esc(text);
@@ -238,7 +307,6 @@
       });
       return out;
     }
-
     function snippet(text, terms) {
       const low = norm(text);
       let pos = -1;
@@ -249,11 +317,12 @@
       if (start > 0) s = '…' + s;
       return s;
     }
-
     function run() {
       const q = norm(searchInput.value);
       active = -1;
       if (q.length < 2) { searchResults.hidden = true; searchResults.innerHTML = ''; return; }
+      if (loadError) return;
+      if (!hay) { loadSearch(run); return; }
       const terms = q.split(' ').filter(Boolean);
       const scored = [];
       for (const row of hay) {
@@ -271,7 +340,7 @@
         scored.push({ row, score });
       }
       scored.sort((a, b) => b.score - a.score);
-      shown = scored.slice(0, 12).map(s => s.row.it);
+      const shown = scored.slice(0, 12).map(s => s.row.it);
       if (!shown.length) {
         searchResults.innerHTML = '<div class="sr-empty">Ничего не найдено. Попробуйте другой запрос.</div>';
       } else {
@@ -284,8 +353,14 @@
       searchResults.hidden = false;
     }
 
-    searchInput.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(run, 110); });
-    searchInput.addEventListener('focus', () => { if (searchInput.value.trim().length >= 2) run(); });
+    searchInput.addEventListener('input', () => {
+      clearTimeout(tmr);
+      tmr = setTimeout(run, 110);
+      if (!hay && !loading && searchInput.value.trim().length >= 2) loadSearch(() => {});
+    });
+    searchInput.addEventListener('focus', () => {
+      loadSearch(() => { if (searchInput.value.trim().length >= 2) run(); });
+    });
     searchInput.addEventListener('keydown', (e) => {
       const links = $$('a', searchResults);
       if (e.key === 'Escape') { searchResults.hidden = true; searchInput.blur(); return; }

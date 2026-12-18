@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#14233b">
 <link rel="icon" href="assets/img/logo.svg">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js');</script>
 <noscript><style>@media(max-width:1060px){.site-nav{position:static;inset:auto;width:auto;transform:none;border:0;box-shadow:none;padding:0;overflow:visible}.nav-burger{display:none}.dropdown,.dropdown.wide,.dropdown.xwide{position:static;display:block;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;width:auto;max-width:none;columns:1;padding-left:var(--space-3)}.has-children{display:block}.sub-toggle{display:none}}</style></noscript>
 </head>
 <body id="top" class="home-page">
@@ -70,17 +69,21 @@
       <div class="hero-grid">
         <div class="hero-slider" tabindex="0" aria-label="Фотографии из жизни школы">
           <div class="hero-track">
-<div class="hero-slide is-active" role="group" aria-roledescription="слайд" aria-label="1 из 4" style="background-image:url('assets/media/sm.aspx__guid=117193.jpg')"><div class="hero-caption"><h2>Товарищеская встреча по дзюдо</h2><a href="guid_117183.html">Подробнее</a></div></div>
-<div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 4" style="background-image:url('assets/media/sm.aspx__guid=28663.jpg')"><div class="hero-caption"><h2>Неделя здоровья и спорта</h2><a href="guid_28643.html">Подробнее</a></div></div>
-<div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="3 из 4" style="background-image:url('assets/media/sm.aspx__guid=64973.jpg')"><div class="hero-caption"><h2>Шестой школьный день</h2><a href="guid_111151.html">Подробнее</a></div></div>
-<div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="4 из 4" style="background-image:url('assets/media/sm.aspx__guid=15513.jpg')"><div class="hero-caption"><h2>Олимпийские уроки</h2><a href="guid_15453.html">Подробнее</a></div></div>
+<div class="hero-slide is-active" role="group" aria-roledescription="слайд" aria-label="1 из 4"><img class="hero-photo" src="assets/photos/hero-judo.jpg" srcset="assets/photos/hero-judo-720.jpg 800w, assets/photos/hero-judo.jpg 1440w" sizes="(max-width: 1060px) 92vw, 760px" alt="Юный дзюдоист школы № 223 с дипломом и кубком" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" style="object-position:50% 25%"><a class="hero-photo-link" href="guid_117183.html" tabindex="-1" aria-hidden="true"></a><div class="hero-caption"><h2>Товарищеская встреча по дзюдо</h2><a href="guid_117183.html">Подробнее</a></div></div>
+<div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 4"><img class="hero-photo" src="assets/photos/hero-health.jpg" srcset="assets/photos/hero-health-800.jpg 800w, assets/photos/hero-health.jpg 1600w" sizes="(max-width: 1060px) 92vw, 760px" alt="Учащиеся и учителя школы на открытом диалоге" width="1600" height="1000" loading="lazy" decoding="async" style="object-position:50% 50%"><a class="hero-photo-link" href="guid_28643.html" tabindex="-1" aria-hidden="true"></a><div class="hero-caption"><h2>Неделя здоровья и спорта</h2><a href="guid_28643.html">Подробнее</a></div></div>
+<div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="3 из 4"><img class="hero-photo" src="assets/photos/hero-sixthday.jpg" srcset="assets/photos/hero-sixthday-800.jpg 800w, assets/photos/hero-sixthday.jpg 1600w" sizes="(max-width: 1060px) 92vw, 760px" alt="Старшеклассницы помогают младшим школьникам" width="1600" height="1000" loading="lazy" decoding="async" style="object-position:50% 45%"><a class="hero-photo-link" href="guid_111151.html" tabindex="-1" aria-hidden="true"></a><div class="hero-caption"><h2>Шестой школьный день</h2><a href="guid_111151.html">Подробнее</a></div></div>
+<div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="4 из 4"><img class="hero-photo" src="assets/photos/hero-cityday.jpg" srcset="assets/photos/hero-cityday-800.jpg 800w, assets/photos/hero-cityday.jpg 1600w" sizes="(max-width: 1060px) 92vw, 760px" alt="Учащиеся школы с талисманом на празднике Дня города" width="1600" height="1000" loading="lazy" decoding="async" style="object-position:50% 45%"><a class="hero-photo-link" href="guid_144731.html" tabindex="-1" aria-hidden="true"></a><div class="hero-caption"><h2>День города, 2025</h2><a href="guid_144731.html">Подробнее</a></div></div>
           </div>
           <button class="hero-arrow prev" type="button" aria-label="Предыдущий слайд"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
           <button class="hero-arrow next" type="button" aria-label="Следующий слайд"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
           <div class="hero-dots" role="tablist" aria-label="Слайды"></div>
+          <button class="hero-toggle" type="button" aria-label="Остановить слайд-шоу" aria-pressed="false">
+            <svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+            <svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
         </div>
         <aside class="hero-welcome" aria-label="Добро пожаловать">
-          <h2>Добро пожаловать в школу № 223</h2>
+          <h1>Добро пожаловать в школу № 223</h1>
           <p>Школа с физкультурно-оздоровительным уклоном, специализированными классами по дзюдо и самбо и музеем воинов-интернационалистов «Память».</p>
           <p class="hero-award">Виртуальный методический кабинет школы удостоен диплома III степени городского конкурса «Лучший сайт учреждения образования» 2026 года в номинации «Лучший тематический сайт».</p>
           <div class="hero-actions">
@@ -456,9 +459,9 @@
           <div class="prose"><p>Рождение школы совпало с началом нового тысячелетия. Само время предопределило судьбу школы – она стала учебным заведением третьего тысячелетия. Первым директором стал&nbsp;<strong>Белявский Геннадий Альбертович</strong>&nbsp;– мастер спорта по борьбе дзюдо, самбо, председатель спортивного клуба по борьбе дзюдо «Радзимич». До 2009 года учреждение образования имело физкультурно-оздоровительный уклон. С 2009 года средняя школа № 223 с физкультурно-оздоровительным уклоном была переименована в государственное учреждение образования «Средняя общеобразовательная школа № 223 г. Минска». С 2011 года государственное учреждение образования «Средняя общеобразовательная школа № 223 г. Минска» переименована в государственное учреждение образования «Средняя школа № 223 г. Минска». В 2006/2007 и 2007/2008&nbsp;учебных годах в школе были открыты классы пожарно-спасательного профиля. В 2011 году на базе школы открыт специализированный&nbsp; по спорту класс(дзюдо).</p><p>Ежегодно на базе учреждения образования проводятся международные турниры по борьбе дзюдо «Славянское братство» с приглашением участников из стран ближнего зарубежья (Украина, Россия, Литва). Учащиеся и выпускники школы являются многократными чемпионами Республики Беларусь и победителями соревнований различного уровня по борьбе дзюдо и самбо (Губаревич Андрей, Шупляк Роман, Трахневич Юлия, Метелица Нина, Бесан Александр, Бесан Валерий, Дзвоник Владислав, Гурина Екатерина, Войтик Богдан и многие другие).</p></div>
         </div>
         <div class="about-side">
-          <div class="about-photo"><img src="assets/media/sm_full.aspx__guid=15133.jpg" alt="Фото школы" loading="lazy"></div>
+          <div class="about-photo"><img src="assets/photos/school-building.jpg" alt="Здание средней школы № 223 г. Минска" width="574" height="574" loading="lazy"></div>
           <a class="director-card" href="guid_1261.html">
-            <img src="assets/media/sm_full.aspx__guid=15123.jpg" alt="Директор школы Белявский Геннадий Альбертович" loading="lazy">
+            <img src="assets/photos/director.jpg" alt="Директор школы Белявский Геннадий Альбертович" width="300" height="394" loading="lazy">
             <span class="director-text">
               <span class="director-role">Директор школы</span>
               <strong>Белявский Геннадий Альбертович</strong>
@@ -485,29 +488,29 @@
         <a class="section-link" href="guid_1141.html">Все фото и видео</a>
       </div>
       <div class="photo-grid">
-<a class="photo-card" href="guid_117183.html">
-      <img src="assets/media/sm.aspx__guid=117193.jpg" alt="Юные дзюдоисты школы № 223" loading="lazy">
-      <span class="photo-card-caption">Товарищеская встреча по дзюдо</span>
-    </a>
-<a class="photo-card" href="guid_28643.html">
-      <img src="assets/media/sm.aspx__guid=28663.jpg" alt="Учащиеся школы на неделе здоровья и спорта" loading="lazy">
-      <span class="photo-card-caption">Неделя здоровья и спорта</span>
-    </a>
-<a class="photo-card" href="guid_111151.html">
-      <img src="assets/media/sm.aspx__guid=64973.jpg" alt="7В класс на игре «Моя малая Родина»" loading="lazy">
-      <span class="photo-card-caption">Шестой школьный день: игра о малой Родине</span>
-    </a>
-<a class="photo-card" href="guid_111321.html">
-      <img src="assets/media/sm.aspx__guid=67263.jpg" alt="Учитель математики на уроке" loading="lazy">
-      <span class="photo-card-caption">Неделя естественно-математических предметов</span>
-    </a>
 <a class="photo-card" href="guid_15453.html">
-      <img src="assets/media/sm.aspx__guid=15513.jpg" alt="Урок в школе № 223" loading="lazy">
+      <img src="assets/photos/photo-olymp.jpg" srcset="assets/photos/photo-olymp-600.jpg 600w, assets/photos/photo-olymp.jpg 1200w" sizes="(max-width: 760px) 48vw, (max-width: 1060px) 46vw, 380px" alt="Учительница у интерактивной доски на олимпийском уроке" width="1200" height="900" loading="lazy" decoding="async">
       <span class="photo-card-caption">Олимпийские уроки</span>
     </a>
+<a class="photo-card" href="guid_122131.html">
+      <img src="assets/photos/photo-family.jpg" srcset="assets/photos/photo-family-600.jpg 600w, assets/photos/photo-family.jpg 1200w" sizes="(max-width: 760px) 48vw, (max-width: 1060px) 46vw, 380px" alt="Учащиеся 3 «Г» класса с рисунками о семье" width="1200" height="900" loading="lazy" decoding="async">
+      <span class="photo-card-caption">Конкурс рисунков о семье</span>
+    </a>
+<a class="photo-card" href="guid_111321.html">
+      <img src="assets/photos/photo-math.jpg" srcset="assets/photos/photo-math-600.jpg 600w, assets/photos/photo-math.jpg 1200w" sizes="(max-width: 760px) 48vw, (max-width: 1060px) 46vw, 380px" alt="Открытый урок в рамках недели естественно-математических предметов" width="1200" height="900" loading="lazy" decoding="async">
+      <span class="photo-card-caption">Неделя естественно-математических предметов</span>
+    </a>
+<a class="photo-card" href="guid_28643.html">
+      <img src="assets/photos/photo-health.jpg" srcset="assets/photos/photo-health-600.jpg 600w, assets/photos/photo-health.jpg 1200w" sizes="(max-width: 760px) 48vw, (max-width: 1060px) 46vw, 380px" alt="Волонтёры школы с талисманом олимпийской команды" width="1200" height="900" loading="lazy" decoding="async">
+      <span class="photo-card-caption">Неделя здоровья и спорта: волонтёры</span>
+    </a>
 <a class="photo-card" href="guid_29123.html">
-      <img src="assets/media/sm.aspx__guid=29133.jpg" alt="Церемония вручения премии" loading="lazy">
+      <img src="assets/photos/photo-award.jpg" srcset="assets/photos/photo-award-600.jpg 600w, assets/photos/photo-award.jpg 1200w" sizes="(max-width: 760px) 48vw, (max-width: 1060px) 46vw, 380px" alt="Учащиеся и педагоги школы на церемонии вручения премии" width="1200" height="900" loading="lazy" decoding="async">
       <span class="photo-card-caption">Вручение премии Минского городского Совета депутатов</span>
+    </a>
+<a class="photo-card" href="guid_111151.html">
+      <img src="assets/photos/photo-quiz.jpg" srcset="assets/photos/photo-quiz-600.jpg 600w, assets/photos/photo-quiz.jpg 1200w" sizes="(max-width: 760px) 48vw, (max-width: 1060px) 46vw, 380px" alt="Задания конкурса «В мире знаний» на школьной доске" width="1200" height="900" loading="lazy" decoding="async">
+      <span class="photo-card-caption">Конкурс «В мире знаний» во 2 «Г» классе</span>
     </a>
       </div>
     </div>
@@ -618,7 +621,6 @@
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="Наверх"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
-<script src="assets/js/search-data.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
