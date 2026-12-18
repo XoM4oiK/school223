@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Эмблема школы № 223">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#14233b"/>
+  <path d="M32 15 18 21.5v17.2C18 47.3 24 53.6 32 57c8-3.4 14-9.7 14-18.3V21.5L32 15z" fill="none" stroke="#f7f9fb" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M23.5 29h17M23.5 35h17M23.5 41h11" stroke="#f7f9fb" stroke-width="2.4" stroke-linecap="square"/>
+  <rect x="40" y="12" width="8" height="8" fill="#e0a94a"/>
+</svg>
